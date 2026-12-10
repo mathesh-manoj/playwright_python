@@ -1,0 +1,6 @@
+{
+    "tests/test_cart.py::test_cart[chromium]": 2.8037503000814468,
+    "tests/test_inventory.py::test_inventory[chromium]": 2.3326877001672983,
+    "tests/test_login.py::test_login[chromium]": 3.08277350012213,
+    "tests/test_navigation.py::test_navigation[chromium]": 2.5334048999939114
+}
