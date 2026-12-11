@@ -99,3 +99,113 @@
 
 #         context.close()
 #         browser.close()
+# import pytest
+
+# @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args):
+#     return {
+#         **browser_context_args,
+#         "viewport": {
+#             "width": 390,
+#             "height": 844
+#         },
+#         "is_mobile": True,
+#         "has_touch": True
+#     }
+
+# import pytest
+
+# @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args, playwright):
+#     return {
+#         **browser_context_args,
+#         **playwright.devices["iPhone 13"]
+#     }
+
+# import pytest
+
+# @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args, playwright):
+#     return {
+#         **browser_context_args,
+#         **playwright.devices["iPhone 13"],
+#         "viewport": {
+#             "width": 360,
+#             "height": 800
+#         }
+#     }
+
+
+# import pytest
+
+# @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args, playwright):
+#     return {
+#         **browser_context_args,
+#         **playwright.devices["Pixel 7"],
+#         "viewport": {
+#             "width": 360,
+#             "height": 800
+#         },
+#         "user_agent": "MyCustomBrowser/1.0"
+#     }
+
+# import pytest
+
+# @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args):
+#     return {
+#         **browser_context_args,
+#         "geolocation": {
+#             "latitude": 13.0827,
+#             "longitude": 80.2707
+#         },
+#         "permissions": ["geolocation"]
+#     }
+
+
+# import pytest
+
+# @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args):
+#     return {
+#         **browser_context_args,
+#         "geolocation": {
+#             "latitude": 13.0827,
+#             "longitude": 80.2707
+#         }
+#     }
+
+# import pytest
+
+# @pytest.fixture(scope="session")
+# def browser_context_args(browser_context_args):
+#     return {
+#         **browser_context_args,
+#         "color_scheme": "dark"
+#     }
+
+import pytest
+
+@pytest.fixture(scope="session")
+def browser_context_args(browser_context_args, playwright):
+    return {
+        **browser_context_args,
+        **playwright.devices["Pixel 7"],
+
+        "viewport": {
+            "width": 390,
+            "height": 844
+        },
+
+        "locale": "en-IN",
+
+        "geolocation": {
+            "latitude": 13.0827,
+            "longitude": 80.2707
+        },
+
+        "permissions": ["geolocation"],
+
+        "color_scheme": "dark"
+    }
