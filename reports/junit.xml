@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="7.520" timestamp="2026-12-15T13:52:44.744329+05:30" hostname="wele"><testcase classname="tests.test_allure_steps" name="test_valid_login[chromium]" time="7.364"><failure message="AssertionError: Locator expected to have text 'Pro'&#10;Actual value: Products &#10;Call log:&#10;  - Expect &quot;to_have_text&quot; locator(&quot;.title&quot;) with timeout 5000ms&#10;  - waiting for locator(&quot;.title&quot;)&#10;    14 × locator resolved to &lt;span class=&quot;title&quot; data-test=&quot;title&quot;&gt;Products&lt;/span&gt;&#10;       - unexpected value &quot;Products&quot;&#10;&#10;Aria snapshot:&#10;- text: Products">page = &lt;Page url='https://www.saucedemo.com/inventory.html'&gt;
+
+    @allure.epic("E-Commerce Application")
+    @allure.feature("Authentication")
+    @allure.story("Valid Login")
+    @allure.title("Verify Successful Login")
+    @allure.description("Validate login using valid credentials")
+    @allure.severity(allure.severity_level.CRITICAL)
+    def test_valid_login(page: Page):
+    
+        with allure.step("Navigate to SauceDemo website"):
+            page.goto("https://www.saucedemo.com/")
+    
+        with allure.step("Enter username"):
+            page.locator("#user-name").fill("standard_user")
+    
+        with allure.step("Enter password"):
+            page.locator("#password").fill("secret_sauce")
+    
+        with allure.step("Click the login button"):
+            page.locator("#login-button").click()
+    
+        with allure.step("Verify successful login"):
+&gt;           expect(page.locator(".title")).to_have_text("Pro")
+E           AssertionError: Locator expected to have text 'Pro'
+E           Actual value: Products 
+E           Call log:
+E             - Expect "to_have_text" locator(".title") with timeout 5000ms
+E             - waiting for locator(".title")
+E               14 × locator resolved to &lt;span class="title" data-test="title"&gt;Products&lt;/span&gt;
+E                  - unexpected value "Products"
+E           
+E           Aria snapshot:
+E           - text: Products
+
+tests\test_allure_steps.py:26: AssertionError</failure></testcase></testsuite></testsuites>

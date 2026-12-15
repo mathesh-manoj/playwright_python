@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","604","test_login_button[chromium]","tests","2026-12-15","passed","2026-12-15","","test_reporting","",""
+"","0","test_registration[chromium]","tests","2026-12-15","skipped","2026-12-15","","test_reporting","",""
+"","5388","test_page_title[chromium]","tests","2026-12-15","failed","2026-12-15","","test_reporting","",""
