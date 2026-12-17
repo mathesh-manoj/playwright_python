@@ -1,0 +1,32 @@
+name: Playwright Docker CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  automation-testing:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Docker Image
+        run: docker build -t playwright-python .
+
+      - name: Run Playwright Tests
+        run: docker run --name playwright-test --init --ipc=host playwright-python
+
+      - name: Copy Test Reports
+        if: always()
+        run: docker cp playwright-test:/app/reports ./reports
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-reports
+          path: reports/
