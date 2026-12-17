@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Reports and artifacts
+reports/
+allure-results/
+allure-report/
+test-results/
+logs/
+screenshot/
+
+# Docker outputs
+docker-output/
+docker-reports/
+docker-allure-results/
+docker-test-results/
+
+# Credentials and authentication
+.env
+.env.*
+!.env.example
+auth/
+storage_state.json
+
+# IDE
+.vscode/
+.idea/
