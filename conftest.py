@@ -4,7 +4,12 @@ import pytest
 def browser_context_args(browser_context_args, playwright):
     return{
             **browser_context_args,
-             "color_scheme": "light",
+            "viewport":{
+               "width":1280,
+               "height":720   # 1280 * 720 = 921600
+            },
+            "device_scale_factor":1,
+             "color_scheme": "light"
             }
 
 

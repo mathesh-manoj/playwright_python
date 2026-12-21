@@ -31,3 +31,7 @@ storage_state.json
 # IDE
 .vscode/
 .idea/
+
+# Browser session state and local tooling
+playwright/.auth/
+.playwright-mcp/

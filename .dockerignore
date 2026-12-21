@@ -17,3 +17,8 @@ screenshot/
 .env.*
 !.env.example
 auth/
+**/auth/
+playwright/.auth/
+.playwright-mcp/
+.venv/
+archive/

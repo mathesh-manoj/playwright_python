@@ -15,20 +15,11 @@ RUN apt-get update && apt-get install -y \
 RUN npm install -g allure-commandline@2
 
 # Install Python dependencies
-RUN pip install --no-cache-dir \
-    playwright==1.66.0 \
-    pytest \
-    pytest-playwright \
-    pytest-html \
-    allure-pytest \
-    pytest-xdist \
-    pytest-split \
-    axe-playwright-python \
-    pytest-playwright-visual-snapshot \
-    python-dotenv
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy project files
 COPY . .
 
 # Execute automation tests
-CMD ["python", "-m", "pytest", "tests/test_mobile.py"]
+CMD ["python", "-m", "pytest", "tests/ui/test_mobile.py"]
